@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+{% load static sass_tags %}
+
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>登入 | 設備報修系統</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        bg: '#f5f5f7',
+                        surface: '#ffffff',
+                        primary: '#1D355E', // 與主系統一致的深藍色
+                        primaryHover: '#2b4b7c',
+                        text: '#1d1d1f',
+                        muted: '#86868b',
+                        error: '#ff4d4d'
+                    },
+                    fontFamily: {
+                        sans: ['SF Pro Text', 'Inter', 'system-ui', '-apple-system', 'sans-serif'],
+                        display: ['SF Pro Display', 'Inter', 'system-ui', '-apple-system', 'sans-serif'],
+                    },
+                    animation: {
+                        'fade-in-up': 'fadeInUp 0.5s cubic-bezier(0.25, 1, 0.5, 1) forwards',
+                    },
+                    keyframes: {
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(15px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="{% sass_src 'scss/account.scss' %}">
+</head>
+<body>
+
+    <main class="w-full max-w-md px-6 mx-auto animate-fade-in-up">
+        
+        <div class="glass-panel rounded-[24px] p-10 relative overflow-hidden">
+            
+            <!-- Header -->
+            <div class="text-center mb-8">
+                <a href="{% url 'home' %}" class="inline-flex items-center text-muted hover:text-[#1d1d1f] transition-colors mb-6 border border-black/5 bg-[#f5f5f7] hover:bg-[#e8e8ed] px-3.5 py-1.5 rounded-full text-xs font-normal">
+                    <i class="fas fa-arrow-left mr-2"></i>返回首頁
+                </a>
+                <h1 class="text-[34px] font-semibold text-[#1d1d1f] mb-2 tracking-[-0.022em] font-display">歡迎回來</h1>
+                <p class="text-muted text-[17px] font-normal leading-relaxed">請登入帳戶以繼續使用報修系統。</p>
+            </div>
+
+            <!-- Error Messages -->
+            {% if form.errors %}
+                <div class="bg-red-500/10 border border-red-500/20 text-red-600 rounded-[12px] p-4 text-xs mb-6 space-y-1">
+                    {% for field in form %}
+                        {% for error in field.errors %}
+                            <p><i class="fa-solid fa-triangle-exclamation mr-1.5"></i>{{ error }}</p>
+                        {% endfor %}
+                    {% endfor %}
+                    {% for error in form.non_field_errors %}
+                        <p><i class="fa-solid fa-triangle-exclamation mr-1.5"></i>{{ error }}</p>
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+            <!-- Form -->
+            <form action="{% url 'account_login' %}" method="POST" class="space-y-5">
+                {% csrf_token %}
+                {% if redirect_field_value %}
+                    <input type="hidden" name="{{ redirect_field_name }}" value="{{ redirect_field_value }}" />
+                {% endif %}
+                
+                <!-- Email / Username -->
+                <div class="space-y-1.5">
+                    <label for="id_login" class="text-[12px] uppercase tracking-wider text-muted block ml-1 font-semibold">帳號 / 信箱</label>
+                    <div class="relative">
+                        <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-muted/60">
+                            <i class="fas fa-envelope text-xs"></i>
+                        </div>
+                        <input type="text" id="id_login" name="login" required 
+                            class="form-input w-full rounded-full py-3 pl-10 pr-4 text-[15px] placeholder-gray-400 text-[#1d1d1f]"
+                            placeholder="使用者名稱或電子信箱">
+                    </div>
+                </div>
+
+                <!-- Password -->
+                <div class="space-y-1.5">
+                    <div class="flex justify-between items-center ml-1">
+                        <label for="id_password" class="text-[12px] uppercase tracking-wider text-muted block font-semibold">密碼</label>
+                    </div>
+                    <div class="relative">
+                        <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-muted/60">
+                            <i class="fas fa-lock text-xs"></i>
+                        </div>
+                        <input type="password" id="id_password" name="password" required 
+                            class="form-input w-full rounded-full py-3 pl-10 pr-4 text-[15px] placeholder-gray-400 text-[#1d1d1f]"
+                            placeholder="••••••••">
+                    </div>
+                    <div class="flex justify-end pt-1 pr-1">
+                        <a href="{% url 'account_reset_password' %}" class="text-xs text-[#0066cc] hover:underline transition-colors font-normal">忘記密碼？</a>
+                    </div>
+                </div>
+
+                <!-- Submit Button -->
+                <div class="pt-4">
+                    <button type="submit" class="w-full bg-primary hover:bg-primaryHover text-white font-normal py-3 rounded-full transition-all duration-200 hover:scale-95 active:scale-95 tracking-wide text-[17px] shadow-sm flex items-center justify-center">
+                        登入
+                    </button>
+                </div>
+            </form>
+
+        </div>
+
+    </main>
+
+</body>
+</html>

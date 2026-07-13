@@ -1,0 +1,38 @@
+{% load i18n unfold  %}
+
+{% block import_form %}
+    <form action="" method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        {% include "admin/import_export/resource_fields_list.html" with import_or_export="import" %}
+
+        <fieldset class="border border-base-200 mb-8 rounded-default p-3 shadow-xs dark:border-base-800">
+            <div class="flex flex-col gap-3 mb-3 *:mb-0">
+                {% for field in form %}
+                    {% if field.field.widget.attrs.readonly %}
+                        {% include "unfold/helpers/field_readonly.html" with title=field.label value=field.field.value outline=1 %}
+
+                        {{ field.as_hidden }}
+                    {% else %}
+                        {% include "unfold/helpers/field.html" with field=field %}
+                    {% endif %}
+                {% endfor %}
+            </div>
+
+            <div class="border-t border-base-200 flex justify-between -mx-3 pt-3 px-3 dark:border-base-800">
+                <div>
+                    {% if download_template_url %}
+                        {% component "unfold/components/button.html" with href=download_template_url %}
+                            下載匯入範本
+                        {% endcomponent %}
+                    {% endif %}
+                </div>
+                <div>
+                    {% component "unfold/components/button.html" with submit=1 %}
+                        開始匯入
+                    {% endcomponent %}
+                </div>
+            </div>
+        </fieldset>
+    </form>
+{% endblock %}

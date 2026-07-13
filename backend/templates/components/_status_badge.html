@@ -1,0 +1,48 @@
+{% if size == 'lg' %}
+    {% if status == 1 %}
+        <span class="px-5 py-2.5 bg-gray-100 text-gray-600 border border-gray-200 rounded-2xl text-sm font-semibold tracking-wide">未處理</span>
+    {% elif status == 2 %}
+        <span class="px-5 py-2.5 bg-primary/10 text-primary border border-primary/20 rounded-2xl text-sm font-semibold tracking-wide">處理中</span>
+    {% elif status == 3 %}
+        <span class="px-5 py-2.5 bg-accent/10 text-accent border border-accent/20 rounded-2xl text-sm font-semibold tracking-wide">待審核</span>
+    {% elif status == 4 %}
+        <span class="px-5 py-2.5 bg-red-50 text-red-600 border border-red-100 rounded-2xl text-sm font-semibold tracking-wide">退件重處理</span>
+    {% elif status == 5 %}
+        <span class="px-5 py-2.5 bg-green-50 text-green-600 border border-green-100 rounded-2xl text-sm font-semibold tracking-wide">已結案</span>
+    {% else %}
+        <span class="px-5 py-2.5 bg-gray-550/5 text-muted border border-black/5 rounded-2xl text-sm font-semibold tracking-wide">{{ status }}</span>
+    {% endif %}
+{% elif size == 'text' %}
+    {% if status == 1 %}
+        <span class="text-gray-500">未處理</span>
+    {% elif status == 2 %}
+        <div class="inline-flex items-center gap-1.5">
+            <span class="text-primary font-semibold">處理中</span>
+            {% if log_note and '客戶退件' in log_note %}
+                <span class="text-red-600 font-semibold ml-1">(客戶退件)</span>
+            {% endif %}
+        </div>
+    {% elif status == 3 %}
+        <span class="text-accent font-semibold">待審核</span>
+    {% elif status == 4 %}
+        <span class="text-red-600 font-semibold">退件重處理</span>
+    {% elif status == 5 %}
+        <span class="text-green-600">已結案</span>
+    {% else %}
+        <span class="text-muted">{{ status }}</span>
+    {% endif %}
+{% else %}
+    {% if status == 1 %}
+        <span class="px-3 py-1.5 bg-gray-100 text-gray-600 border border-gray-200 rounded-full text-xs font-medium">未處理</span>
+    {% elif status == 2 %}
+        <span class="px-3 py-1.5 bg-primary/10 text-primary border border-primary/20 rounded-full text-xs font-medium">處理中</span>
+    {% elif status == 3 %}
+        <span class="px-3 py-1.5 bg-accent/10 text-accent border border-accent/20 rounded-full text-xs font-medium">待審核</span>
+    {% elif status == 4 %}
+        <span class="px-3 py-1.5 bg-red-50 text-red-600 border border-red-100 rounded-full text-xs font-medium">退件重處理</span>
+    {% elif status == 5 %}
+        <span class="px-3 py-1.5 bg-green-50 text-green-600 border border-green-100 rounded-full text-xs font-medium">已結案</span>
+    {% else %}
+        <span class="px-3 py-1.5 bg-gray-100 text-muted border border-gray-200 rounded-full text-xs font-medium">{{ status }}</span>
+    {% endif %}
+{% endif %}

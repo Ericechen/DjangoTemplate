@@ -1,0 +1,421 @@
+@import 'abstracts/variables';
+
+/* Custom Admin Style to match Apple Design */
+
+/* 字體與全域設定 */
+body, html, input, select, textarea, button {
+    font-family: $font-family-apple !important;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* 後台佈局樣式（Unfold） */
+.unfold {
+    // 全域背景改為 Apple Parchment 色
+    &.unfold,
+    & main,
+    & .bg-zinc-950,
+    & .bg-gray-50, 
+    & .bg-zinc-50 {
+        background-color: $color-bg-light !important;
+    }
+
+    // 卡片與容器改為 Apple 設計
+    & .bg-zinc-900,
+    & .bg-white,
+    & .shadow,
+    & .card {
+        background-color: $color-white !important;
+        border-radius: 12px !important;
+        border: 1px solid $color-border-light-soft !important;
+        box-shadow: $shadow-admin-card !important;
+    }
+
+
+    // 側邊欄 Sidebar 樣式
+    & aside,
+    & .bg-zinc-900.aside {
+        background-color: $color-bg-sidebar-light !important;
+        border-right: 1px solid $color-border-light-soft !important;
+    }
+
+    // 側邊欄中的文字顏色與選單項目
+    & aside {
+        & a, 
+        & button,
+        & span,
+        & div {
+            color: $color-text-light !important;
+        }
+
+        & a, 
+        & button {
+            font-weight: 500 !important;
+            border-radius: 8px !important;
+            transition: all 0.2s ease !important;
+
+            &:hover,
+            &.active {
+                background-color: rgba($color-primary, 0.08) !important;
+                color: $color-primary !important;
+            }
+
+            &.active {
+                background-color: rgba($color-primary, 0.12) !important;
+                font-weight: 600 !important;
+            }
+        }
+    }
+
+    // 頂部導航 Navbar
+    & header {
+        background-color: rgba($color-white, 0.8) !important;
+        backdrop-filter: blur(20px) !important;
+        -webkit-backdrop-filter: blur(20px) !important;
+        border-bottom: 1px solid $color-border-light-soft !important;
+
+        & * {
+            color: $color-text-light !important;
+        }
+    }
+
+    // 按鈕樣式
+    & .btn-primary, 
+    & button[type="submit"],
+    & .bg-primary-600 {
+        background-color: $color-primary !important;
+        color: $color-white !important;
+        border-radius: 9999px !important; /* Apple Pill Button */
+        padding: 8px 18px !important;
+        font-weight: 500 !important;
+        transition: all 0.2s ease !important;
+        box-shadow: none !important;
+        border: none !important;
+
+        &:hover {
+            background-color: $color-primary-hover !important;
+            transform: scale(0.98);
+        }
+    }
+
+    // 危險操作按鈕（刪除/取消等紅色按鈕）
+    & .btn-danger,
+    & .bg-red-600,
+    & .bg-red-700,
+    & .bg-red-500,
+    & .bg-danger-600,
+    & .deletelink,
+    & button[name="_delete"],
+    & button[name="action"][value="delete_selected"] {
+        background-color: $color-danger !important;
+        color: $color-white !important;
+        border-radius: 9999px !important; /* Apple Pill Button */
+        padding: 8px 18px !important;
+        font-weight: 500 !important;
+        transition: all 0.2s ease !important;
+        box-shadow: none !important;
+        border: none !important;
+
+        &:hover {
+            background-color: darken($color-danger, 8%) !important;
+            transform: scale(0.98);
+        }
+
+        &:active {
+            transform: scale(0.95);
+        }
+    }
+
+
+
+    & .btn-secondary, 
+    & .btn-default {
+        background-color: $color-bg-sidebar-light !important;
+        color: $color-primary !important;
+        border: 1px solid $color-border-light !important;
+        border-radius: 9999px !important;
+        padding: 8px 18px !important;
+        font-weight: 500 !important;
+
+        &:hover {
+            background-color: $color-bg-light !important;
+            border-color: $color-text-muted-light !important;
+        }
+    }
+
+    // 表格樣式
+    & table {
+        & th {
+            background-color: $color-bg-light !important;
+            color: $color-text-muted-light !important;
+            font-weight: 600 !important;
+            font-size: 0.8rem !important;
+            border-bottom: 1px solid $color-border-light-soft !important;
+        }
+
+        & tr {
+            background-color: $color-white !important;
+            border-bottom: 1px solid $color-bg-light !important;
+
+            &:hover {
+                background-color: $color-bg-sidebar-light !important;
+            }
+        }
+    }
+
+    // 輸入框
+    & input[type="text"], 
+    & input[type="email"], 
+    & input[type="password"], 
+    & select, 
+    & textarea {
+        border-radius: 8px !important;
+        border: 1px solid $color-border-light !important;
+        background-color: $color-white !important;
+        color: $color-text-light !important;
+
+        &:focus {
+            border-color: $color-primary !important;
+            box-shadow: 0 0 0 4px rgba($color-primary, 0.15) !important;
+        }
+    }
+}
+
+// 為了相容非 .unfold 容器下的 body.unfold 背景設定
+body.unfold {
+    background-color: $color-bg-light !important;
+    
+    & main,
+    & .bg-zinc-950,
+    & .bg-gray-50, 
+    & .bg-zinc-50 {
+        background-color: $color-bg-light !important;
+    }
+}
+
+// 頂部導航 Navbar (非 .unfold 容器底下的 header 屬性)
+header {
+    background-color: rgba($color-white, 0.8) !important;
+    backdrop-filter: blur(20px) !important;
+    -webkit-backdrop-filter: blur(20px) !important;
+    border-bottom: 1px solid $color-border-light-soft !important;
+
+    & * {
+        color: $color-text-light !important;
+    }
+}
+
+/* Apple-design-analysis Style overrides for import preview */
+
+.import-preview-table {
+    font-family: $font-family-apple !important;
+    border: 1px solid $color-border-light-soft !important;
+    border-radius: 12px !important;
+    box-shadow: none !important;
+    background-color: $color-white !important;
+    overflow: hidden;
+    border-collapse: separate !important;
+    margin-top: 16px !important;
+    width: 100%;
+
+    th, td {
+        font-family: $font-family-apple !important;
+    }
+
+    thead {
+        background-color: $color-bg-light !important;
+        border-bottom: 1px solid $color-border-light-soft !important;
+    }
+
+    th {
+        color: $color-text-light !important;
+        font-weight: 600 !important;
+        font-size: 14px !important;
+        padding: 14px 16px !important;
+        border-bottom: 1px solid $color-border-light-soft !important;
+        text-transform: none !important;
+        letter-spacing: -0.01em !important;
+    }
+
+    tbody {
+        tr {
+            background-color: $color-white !important;
+            transition: background-color 0.15s ease !important;
+            border-bottom: 1px solid $color-border-light-soft !important;
+
+            &:last-child {
+                border-bottom: none !important;
+
+                td {
+                    border-bottom: none !important;
+                }
+            }
+
+            &:hover {
+                background-color: $color-bg-sidebar-light !important;
+            }
+        }
+    }
+
+    td {
+        font-size: 14px !important;
+        padding: 14px 16px !important;
+        border-top: none !important;
+        border-bottom: 1px solid $color-border-light-soft !important;
+
+        /* Override diff insert/delete colors to clean dark gray */
+        &:not(:first-child),
+        &:not(:first-child) * {
+            color: $color-text-light !important;
+            background-color: transparent !important;
+            text-decoration: none !important;
+        }
+
+        /* Reset nested spans inside badges to prevent double-rendering */
+        span span {
+            background-color: transparent !important;
+            border: none !important;
+            padding: 0 !important;
+            margin: 0 !important;
+            display: inline !important;
+            font-size: inherit !important;
+            font-weight: inherit !important;
+            color: inherit !important;
+            box-shadow: none !important;
+        }
+
+        /* Success / New badge */
+        span.bg-green-500\/10,
+        span.bg-green-600\/10,
+        span.bg-emerald-500\/10,
+        span.bg-success-50,
+        .bg-success-50,
+        .bg-green-50,
+        span.text-green-700,
+        span.text-success-700 {
+            background-color: rgba($color-success, 0.12) !important;
+            color: darken($color-success, 15%) !important;
+            font-weight: 600 !important;
+            font-size: 12px !important;
+            padding: 4px 10px !important;
+            border-radius: 9999px !important;
+            border: 1px solid rgba($color-success, 0.15) !important;
+            text-transform: uppercase !important;
+            display: inline-flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            line-height: 1 !important;
+        }
+
+        /* Info / Update badge */
+        span.bg-blue-500\/10,
+        span.bg-blue-600\/10,
+        span.bg-info-50,
+        .bg-info-50,
+        .bg-blue-50,
+        span.text-blue-700,
+        span.text-info-700 {
+            background-color: rgba($color-blue-action, 0.08) !important;
+            color: $color-blue-action !important;
+            font-weight: 600 !important;
+            font-size: 12px !important;
+            padding: 4px 10px !important;
+            border-radius: 9999px !important;
+            border: 1px solid rgba($color-blue-action, 0.15) !important;
+            text-transform: uppercase !important;
+            display: inline-flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            line-height: 1 !important;
+        }
+
+        /* Warning / Skipped badge */
+        span.bg-yellow-500\/10,
+        span.bg-yellow-600\/10,
+        span.bg-warning-50,
+        .bg-warning-50,
+        .bg-yellow-50,
+        span.text-yellow-700,
+        span.text-warning-700 {
+            background-color: rgba($color-accent, 0.1) !important;
+            color: darken($color-accent, 20%) !important;
+            font-weight: 600 !important;
+            font-size: 12px !important;
+            padding: 4px 10px !important;
+            border-radius: 9999px !important;
+            border: 1px solid rgba($color-accent, 0.15) !important;
+            text-transform: uppercase !important;
+            display: inline-flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            line-height: 1 !important;
+        }
+
+        /* Danger / Delete badge */
+        span.bg-red-500\/10,
+        span.bg-red-600\/10,
+        span.bg-danger-50,
+        .bg-danger-50,
+        .bg-red-50,
+        span.text-red-700,
+        span.text-danger-700 {
+            background-color: rgba($color-danger, 0.08) !important;
+            color: $color-danger !important;
+            font-weight: 600 !important;
+            font-size: 12px !important;
+            padding: 4px 10px !important;
+            border-radius: 9999px !important;
+            border: 1px solid rgba($color-danger, 0.15) !important;
+            text-transform: uppercase !important;
+            display: inline-flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            line-height: 1 !important;
+        }
+    }
+}
+
+/* 4. Action Bar (Confirm Info Text & Buttons) */
+.flex.mb-3.gap-3.items-center {
+    font-size: 15px !important;
+    color: $color-text-light !important;
+    font-weight: 400 !important;
+    background: $color-bg-light !important;
+    padding: 16px 20px !important;
+    border-radius: 12px !important;
+    border: 1px solid $color-border-light-soft !important;
+    margin-bottom: 24px !important;
+    gap: 16px !important;
+}
+
+/* Primary Action button (Action Blue) */
+.flex.mb-3.gap-3.items-center button,
+.flex.mb-3.gap-3.items-center a,
+.border-t.border-base-200.flex.justify-between button,
+.border-t.border-base-200.flex.justify-between a {
+    background-color: $color-blue-action !important;
+    color: $color-white !important;
+    font-family: $font-family-apple !important;
+    font-size: 14px !important;
+    font-weight: 400 !important;
+    border-radius: 9999px !important;
+    padding: 10px 22px !important;
+    border: none !important;
+    transition: all 0.2s ease !important;
+    cursor: pointer !important;
+    box-shadow: none !important;
+    text-decoration: none !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    line-height: 1 !important;
+
+    &:hover {
+        background-color: lighten($color-blue-action, 5%) !important;
+        transform: scale(1.02) !important;
+    }
+
+    &:active {
+        transform: scale(0.95) !important;
+    }
+}
+

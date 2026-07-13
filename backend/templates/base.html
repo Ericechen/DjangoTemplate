@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+{% load static sass_tags %}
+<html lang="zh-Hant" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Django 專案通用開發範本{% endblock title %}</title>
+    <meta name="description" content="{% block meta_description %}Django 核心引擎，輕量與高安全性整合開發模板。{% endblock meta_description %}">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="{% static 'image/Logo.png' %}">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="{% block og_title %}Django 專案通用開發範本{% endblock og_title %}">
+    <meta property="og:description" content="{% block og_description %}Django 核心引擎，輕量與高安全性整合開發模板。{% endblock og_description %}">
+    <meta property="og:image" content="{% static 'image/Logo.png' %}">
+    
+    <script src="{% static 'lib/tailwindcss.js' %}"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        bg: '#f5f5f7',
+                        surface: '#ffffff',
+                        surfaceHover: '#fafafc',
+                        primary: '#1D355E',
+                        primaryHover: '#2b4b7c',
+                        primaryOnDark: '#4b77be',
+                        accent: '#A88563',
+                        accentHover: '#bd9c7b',
+                        text: '#1d1d1f',
+                        muted: '#86868b',
+                    },
+                    fontFamily: {
+                        sans: ['SF Pro Text', '-apple-system', 'BlinkMacSystemFont', 'Inter', 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', 'sans-serif'],
+                        display: ['SF Pro Display', '-apple-system', 'BlinkMacSystemFont', 'Inter', 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Flatpickr (Date Range Picker) -->
+    <link rel="stylesheet" href="{% static 'lib/flatpickr/flatpickr.min.css' %}">
+    <script src="{% static 'lib/flatpickr/flatpickr.min.js' %}"></script>
+    <script src="{% static 'lib/flatpickr/zh-tw.js' %}"></script>
+ 
+    <!-- Slim Select (Custom Select Dropdowns) -->
+    <link href="{% static 'lib/slimselect/slimselect.css' %}" rel="stylesheet" />
+    <script src="{% static 'lib/slimselect/slimselect.min.js' %}"></script>
+ 
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="{% static 'lib/fontawesome/css/all.min.css' %}">
+ 
+    <!-- SweetAlert2 -->
+    <link rel="stylesheet" href="{% static 'lib/sweetalert2/sweetalert2.min.css' %}">
+    <script src="{% static 'lib/sweetalert2/sweetalert2.all.min.js' %}"></script>
+    
+    <!-- Google Fonts as fallback -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+TC:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="{% sass_src 'scss/global.scss' %}">
+    {% block extra_css %}{% endblock extra_css %}
+</head>
+
+<body class="min-h-screen flex flex-col font-sans antialiased text-[17px] leading-[1.47] tracking-tight-apple">
+
+    <!-- Global Navigation -->
+    <header class="global-nav sticky top-0 z-50 h-11 flex items-center">
+        <div class="max-w-[1440px] w-full mx-auto px-6 flex items-center justify-between text-[12px] font-normal tracking-[-0.01em]">
+            <!-- Brand Logo -->
+            <a href="{% url 'home' %}" class="flex items-center gap-1.5 text-white/90 hover:text-white transition-opacity hover:opacity-80">
+                <img src="{% static 'image/Logo.png' %}" alt="Logo" class="h-6 w-auto object-contain brightness-0 invert">
+                <span class="sr-only">Apple</span>
+            </a>
+
+            <!-- Auth Status / Actions -->
+            <nav class="flex items-center gap-6 text-[#cccccc]">
+                {% if user.is_authenticated %}
+                    <span class="hidden md:inline">歡迎, <span class="text-white">{{ user.full_name|default:user.username }}</span></span>
+
+                    {% if user.is_staff or user.is_admin_staff %}
+                        <a href="{% url 'admin:index' %}" target="_blank" class="hover:text-white transition-colors">管理</a>
+                    {% endif %}
+                    
+                    <a href="{% url 'account_logout' %}" class="hover:text-white transition-colors">登出</a>
+                {% else %}
+                    <a href="{% url 'account_login' %}" class="hover:text-white transition-colors">登入</a>
+                {% endif %}
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow">
+        {% block content %}
+        {% endblock content %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-12 bg-[#f5f5f7] border-t border-[#e3e3e5]">
+         <div class="max-w-[980px] mx-auto px-6 text-[12px] text-[#86868b] space-y-6">
+             <!-- 品牌服務標語 -->
+             <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#e3e3e5] pb-6">
+                 <div class="font-semibold text-[#1d1d1f] tracking-wide">
+                     專業整合方案 ． 雲端運算架構 ． 數據治理服務
+                 </div>
+                 <div class="text-[#515154] font-medium tracking-wider">
+                     Your Tech Partner
+                 </div>
+             </div>
+ 
+             <!-- 聯絡資訊與版權 -->
+             <div class="flex flex-col md:flex-row md:justify-between md:items-start gap-4">
+                 <div class="space-y-2">
+                     <p class="flex flex-wrap items-center gap-x-3 gap-y-1">
+                         <span class="inline-flex items-center gap-1"><i class="fa-solid fa-location-dot opacity-70"></i> 地址：您的服務地址</span>
+                         <span class="hidden md:inline text-[#d2d2d7]">|</span>
+                         <a href="mailto:service@example.com" class="inline-flex items-center gap-1 hover:text-[#0066cc] hover:underline transition-all"><i class="fa-solid fa-envelope opacity-70"></i> Email: service@example.com</a>
+                         <span class="hidden md:inline text-[#d2d2d7]">|</span>
+                         <a href="tel:02-12345678" class="inline-flex items-center gap-1 hover:text-[#0066cc] hover:underline transition-all"><i class="fa-solid fa-phone opacity-70"></i> 電話：02-1234-5678</a>
+                     </p>
+                     <p class="pt-2 text-[11px] text-[#86868b]">
+                         &copy; 2026 Your Company. 保留一切權利。
+                     </p>
+                 </div>
+             </div>
+         </div>
+     </footer>
+
+    {% block extra_js %}{% endblock extra_js %}
+
+    <!-- Global SweetAlert2 Messages -->
+    {% if messages %}
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const Toast = Swal.mixin({
+                toast: true,
+                position: 'bottom-end',
+                showConfirmButton: false,
+                timer: 3000,
+                timerProgressBar: true,
+                didOpen: (toast) => {
+                    toast.addEventListener('mouseenter', Swal.stopTimer)
+                    toast.addEventListener('mouseleave', Swal.resumeTimer)
+                }
+            });
+
+            {% for message in messages %}
+                Toast.fire({
+                    icon: '{% if message.tags == "error" %}error{% elif message.tags == "warning" %}warning{% elif message.tags == "success" %}success{% else %}info{% endif %}',
+                    title: '{{ message|escapejs }}'
+                });
+            {% endfor %}
+        });
+    </script>
+    {% endif %}
+</body>
+</html>

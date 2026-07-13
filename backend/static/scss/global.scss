@@ -1,0 +1,147 @@
+@import 'abstracts/variables';
+
+body {
+    background-color: $color-bg-light;
+    color: $color-text-light;
+    font-feature-settings: "ss03";
+    text-rendering: optimizeLegibility;
+}
+
+.global-nav {
+    background: rgba($color-primary, 0.85);
+    backdrop-filter: saturate(180%) blur(20px);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    border-bottom: 1px solid rgba($color-accent, 0.2);
+}
+
+.sub-nav-frosted {
+    background: rgba($color-white, 0.8);
+    backdrop-filter: saturate(180%) blur(20px);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    border-bottom: 1px solid $color-border-soft;
+}
+
+h1, h2, h3, .font-display {
+    font-family: $font-family-apple;
+    letter-spacing: -0.02em;
+}
+
+.tracking-tight-apple {
+    letter-spacing: -0.022em;
+}
+
+/* Slim Select Custom Aesthetics */
+.ss-main {
+    border-radius: 12px !important;
+    border: 1px solid $color-border-light !important;
+    padding: 8px 14px !important;
+    font-size: 15px !important;
+    background-color: $color-bg-light !important;
+    color: $color-text-light !important;
+    transition: all 0.2s ease !important;
+    height: auto !important;
+    min-height: 44px !important;
+    box-shadow: none !important;
+    width: 100% !important;
+}
+
+.ss-main:focus-within {
+    border-color: $color-primary !important;
+    background-color: $color-white !important;
+    box-shadow: 0 0 0 1px $color-primary !important;
+}
+
+.ss-main .ss-arrow {
+    margin: 0 !important;
+}
+
+.ss-main .ss-arrow path {
+    stroke: $color-text-muted-light !important;
+    stroke-width: 2.5 !important;
+}
+
+.ss-content {
+    border-radius: 12px !important;
+    border: 1px solid $color-border-soft !important;
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.05) !important;
+    margin-top: 4px !important;
+    overflow: hidden !important;
+    z-index: 1000 !important;
+    transition: opacity 0.1s ease !important;
+}
+
+.ss-list .ss-option {
+    padding: 12px 16px !important;
+    font-size: 15px !important;
+    transition: background-color 0.15s ease, color 0.15s ease !important;
+}
+
+.ss-list .ss-option:hover,
+.ss-list .ss-option.ss-highlighted,
+.ss-list .ss-option.ss-selected {
+    background-color: $color-primary !important;
+    color: $color-white !important;
+}
+
+.ss-list .ss-option.ss-disabled {
+    background-color: $color-bg-light !important;
+    color: $color-text-muted-light !important;
+    cursor: not-allowed !important;
+}
+
+.ss-list .ss-option.ss-disabled:hover,
+.ss-list .ss-option.ss-disabled.ss-highlighted {
+    background-color: $color-bg-light !important;
+    color: $color-text-muted-light !important;
+}
+
+/* Specific override for Modal dropdown to have white background */
+#id_category ~ .ss-main {
+    background-color: $color-white !important;
+    border: 1px solid $color-border-light !important;
+    font-size: 17px !important;
+    min-height: 54px !important;
+    padding: 10px 16px !important;
+    width: 100% !important;
+}
+
+/* Flatpickr Custom Aesthetics */
+.flatpickr-calendar {
+    border-radius: 16px !important;
+    border: 1px solid $color-border-soft !important;
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05) !important;
+    overflow: hidden !important;
+    font-family: inherit !important;
+}
+
+.flatpickr-day.selected, .flatpickr-day.startRange, .flatpickr-day.endRange,
+.flatpickr-day.selected.inRange, .flatpickr-day.startRange.inRange, .flatpickr-day.endRange.inRange,
+.flatpickr-day.selected:focus, .flatpickr-day.startRange:focus, .flatpickr-day.endRange:focus,
+.flatpickr-day.selected:hover, .flatpickr-day.startRange:hover, .flatpickr-day.endRange:hover {
+    background: $color-primary !important;
+    border-color: $color-primary !important;
+}
+
+.flatpickr-day.inRange {
+    background: rgba($color-primary, 0.08) !important;
+    box-shadow: -5px 0 0 rgba($color-primary, 0.08), 5px 0 0 rgba($color-primary, 0.08) !important;
+}
+
+/* Hide scrollbar for Modal */
+.no-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+.no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+/* Prevent z-index conflicts with headers, modals or sweetalert */
+.glightbox-container {
+    z-index: 99999 !important;
+}
+
+/* Apple-style image shadow */
+.shadow-apple-image {
+    box-shadow: $shadow-apple-image;
+}

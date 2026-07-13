@@ -1,0 +1,99 @@
+@import 'abstracts/variables';
+
+body {
+    background-color: $color-bg-light;
+    color: $color-text-light;
+    height: 100vh;
+    width: 100vw;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    font-feature-settings: "ss03";
+}
+
+.glass-panel {
+    background: $color-white;
+    border: 1px solid $color-border-soft;
+    box-shadow: $shadow-card-light;
+}
+
+.form-input {
+    background: $color-white;
+    border: 1px solid $color-border-light;
+    color: $color-text-light !important;
+    caret-color: $color-primary;
+    transition: all 0.2s ease;
+
+    &:focus {
+        outline: none;
+        border-color: $color-text-light;
+        background: $color-white;
+        box-shadow: 0 0 0 4px rgba($color-primary, 0.15);
+    }
+}
+
+.btn-primary {
+    width: 100%;
+    background-color: $color-primary;
+    color: $color-white;
+    font-weight: 400;
+    padding-top: 0.75rem;
+    padding-bottom: 0.75rem;
+    border-radius: 9999px;
+    transition: all 0.2s cubic-bezier(0.25, 1, 0.5, 1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 17px;
+    letter-spacing: 0.025em;
+    box-shadow: $shadow-btn-light;
+    border: none;
+    cursor: pointer;
+
+    &:hover {
+        background-color: darken($color-primary, 5%);
+        transform: scale(0.95);
+    }
+
+    &:active {
+        transform: scale(0.95);
+    }
+}
+
+// Dark Glassmorphism styles for password reset templates
+.account-body-dark {
+    background-color: #050507;
+    color: #eaeaea;
+    background-image: radial-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+    background-size: 32px 32px;
+    height: 100vh;
+    width: 100vw;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.ambient-light {
+    position: fixed;
+    width: 800px;
+    height: 800px;
+    background: radial-gradient(circle, rgba(99, 102, 241, 0.05) 0%, rgba(0, 0, 0, 0) 70%);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: -1;
+    pointer-events: none;
+}
+
+.glass-panel-dark {
+    background: $color-bg-glass;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid $color-border-glass;
+    box-shadow: $shadow-glass;
+}
+

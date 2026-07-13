@@ -1,0 +1,14 @@
+{{ teacher_name }} , 您好：
+
+您申請的設備報修單狀態已更新。
+
+單號：#{{ repair_id }}
+設備序號：{{ device_sn }}
+目前狀態：{{ status_display }}
+處理人員：{{ handler_name }}
+處理備註：{{ admin_note|default:"無" }}
+
+請點擊以下連結前往系統查驗維修狀況與詳細歷程：
+{{ action_url }}
+
+此郵件為系統自動發送，請勿直接回覆。

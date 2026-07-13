@@ -1,0 +1,9 @@
+{% load i18n static %}
+
+<a href="{% url 'admin:index' %}" class="flex items-center gap-3">
+    <img src="{% static 'image/Logo.png' %}" class="h-8 object-contain" alt="{% trans 'Home' %}" />
+    
+    <span class="text-[17px] font-semibold text-[#1d1d1f] tracking-tight truncate dark:text-gray-200">
+        {{ site_header|default:_('Django administration') }}
+    </span>
+</a>

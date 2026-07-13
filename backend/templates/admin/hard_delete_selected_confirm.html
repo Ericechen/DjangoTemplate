@@ -1,0 +1,41 @@
+{% extends "admin/base_site.html" %}
+{% load i18n unfold %}
+
+{% block content %}
+    <div class="border border-base-200 rounded-default shadow-xs bg-white dark:border-base-800 dark:bg-base-900">
+        <p class="font-semibold p-4 text-font-important-light dark:text-font-important-dark text-lg border-b border-base-200 dark:border-base-800">
+            確認永久硬刪除所選項目
+        </p>
+
+        <div class="p-4 border-b border-base-200 dark:border-base-800">
+            <p class="text-sm text-gray-600 dark:text-gray-400 mb-4">
+                您確定要<strong>永久硬刪除</strong>以下選取的項目嗎？此動作將會直接自資料庫物理抹除資料，且<strong>此項操作無法還原</strong>。
+            </p>
+            
+            <div class="p-4 bg-gray-50 dark:bg-base-800 rounded-md border border-base-200 dark:border-base-700 max-h-60 overflow-y-auto">
+                <ul class="list-disc pl-5 text-sm text-gray-800 dark:text-gray-200 space-y-1">
+                    {% for obj in queryset %}
+                        <li>{{ obj }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+
+        <form method="post" class="flex flex-col gap-3 items-center w-full lg:flex-row p-4 bg-gray-50 dark:bg-base-800/50">
+            {% csrf_token %}
+            {% for obj in queryset %}
+                <input type="hidden" name="{{ action_checkbox_name }}" value="{{ obj.pk }}">
+            {% endfor %}
+            <input type="hidden" name="action" value="hard_delete_selected">
+            <input type="hidden" name="post" value="yes">
+
+            {% component "unfold/components/button.html" with href="./" variant="default" class="w-full lg:w-auto" %}
+                取消
+            {% endcomponent %}
+
+            {% component "unfold/components/button.html" with submit=1 variant="danger" class="w-full lg:ml-auto lg:w-auto" %}
+                確認永久硬刪除
+            {% endcomponent %}
+        </form>
+    </div>
+{% endblock %}

@@ -1,0 +1,233 @@
+<!-- Repair Modal (Hidden by default) -->
+<div id="repairModal" class="fixed inset-0 z-[100] hidden items-center justify-center p-4 sm:p-6">
+    <!-- Backdrop -->
+    <div class="absolute inset-0 bg-black/60 backdrop-blur-md transition-opacity" onclick="closeRepairModal()"></div>
+    
+    <!-- Modal Content -->
+    <div class="bg-surface border border-black/5 rounded-[18px] shadow-2xl relative w-full max-w-2xl max-h-[90vh] overflow-y-auto transform transition-all duration-300 scale-95 opacity-0 no-scrollbar" id="repairModalContent">
+        <!-- Modal Header -->
+        <div class="flex items-center justify-between p-8 border-b border-black/5 sticky top-0 bg-surface/90 backdrop-blur-xl z-10 rounded-t-[18px]">
+            <div>
+                <h2 class="font-display text-[34px] font-semibold text-[#1d1d1f] tracking-[-0.022em] leading-tight">申請設備維護</h2>
+                
+            </div>
+            <button onclick="closeRepairModal()" class="text-muted hover:text-[#1d1d1f] transition-colors w-10 h-10 flex items-center justify-center rounded-full hover:bg-black/5 bg-[#f5f5f7]">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+        </div>
+
+        <!-- Modal Body -->
+        <div class="p-8 grid grid-cols-1 lg:grid-cols-12 gap-x-8 gap-y-0" id="modalBodyGrid">
+            <!-- Left Side: Form Container -->
+            <div class="lg:col-span-12 transition-all duration-300" id="modalLeftColumn">
+            <div id="no-unit-warning" data-is-no-unit="{{ no_unit|yesno:'true,false' }}" class="bg-[#f5f5f7] border border-black/5 rounded-[18px] p-8 text-center space-y-4 mb-8 {% if not no_unit %}hidden{% endif %}">
+                <div class="w-14 h-14 bg-black/5 rounded-full flex items-center justify-center text-[#1d1d1f] mx-auto text-2xl">
+                    <i class="fa-solid fa-user-slash"></i>
+                </div>
+                <h3 class="font-display text-[24px] font-semibold text-[#1d1d1f]">帳號資料不完整</h3>
+                <p class="text-[17px] text-muted max-w-sm mx-auto leading-relaxed">
+                    您的帳號尚未綁定學校單位，請聯繫系統管理員幫您設定所屬單位後，再行發起設備報修。
+                </p>
+            </div>
+
+            <form method="POST" action="{% url 'repair_create' %}" enctype="multipart/form-data" class="space-y-6 {% if no_unit %}hidden{% endif %}" id="repair-form">
+                {% csrf_token %}
+
+                <div class="bg-[#f5f5f7] border border-black/5 rounded-[18px] p-6">
+                    <h4 class="text-[14px] font-semibold text-muted mb-4">報修申請人資訊</h4>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-[14px] text-muted mb-2">姓名</label>
+                            <div class="text-[17px] text-[#1d1d1f] font-medium">
+                                {{ user.full_name|default:user.username }}
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-[14px] text-muted mb-2">所屬單位</label>
+                            <div class="text-[17px] text-[#1d1d1f] font-medium">
+                                {{ user.unit.name }}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Device SN -->
+                <div class="space-y-2">
+                    <label for="id_device_sn" class="flex items-center justify-between text-[17px] font-medium text-[#1d1d1f]">
+                        <span>設備序號 <span class="text-primary">*</span></span>
+                        <span id="lookup-status" class="text-[14px] font-normal text-muted"></span>
+                    </label>
+                    <div class="relative">
+                        <input type="text" name="device_sn" id="id_device_sn" required
+                               class="w-full px-5 py-3.5 rounded-xl bg-white border border-[#d2d2d7] text-[#1d1d1f] text-[17px] focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all placeholder-[#a1a1a6]" 
+                               placeholder="e.g. SN-TAB-12345">
+                        <div class="absolute right-4 top-1/2 -translate-y-1/2 text-muted hidden" id="lookup-spinner">
+                            <i class="fa-solid fa-circle-notch animate-spin text-primary text-sm"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dynamic Asset Info -->
+                <div id="asset-info-section" class="bg-[#f5f5f7] border border-black/5 rounded-[18px] p-6 space-y-4 transition-all">
+                    <h4 class="text-[14px] font-semibold text-[#1d1d1f] flex items-center gap-2" id="asset-info-title">
+                        <i class="fa-solid fa-circle-info text-primary"></i> 資產資訊
+                    </h4>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-[14px]">
+                        <div class="space-y-1">
+                            <label for="id_project_name" class="block text-muted">計畫名稱</label>
+                            <input type="text" name="project_name" id="id_project_name"
+                                   class="w-full px-4 py-2.5 rounded-xl bg-white border border-[#d2d2d7] text-[#1d1d1f] text-[15px] focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all placeholder-[#a1a1a6]"
+                                   placeholder="例如：生生用平板">
+                        </div>
+                        <div class="space-y-1">
+                            <label for="id_model_name" class="block text-muted">型號</label>
+                            <input type="text" name="model_name" id="id_model_name"
+                                   class="w-full px-4 py-2.5 rounded-xl bg-white border border-[#d2d2d7] text-[#1d1d1f] text-[15px] focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all placeholder-[#a1a1a6]"
+                                   placeholder="例如：iPad Air 5">
+                        </div>
+                        <div class="space-y-1">
+                            <label for="id_lifespan" class="block text-muted">計畫年限 (年)</label>
+                            <input type="number" name="lifespan" id="id_lifespan" min="1"
+                                   class="w-full px-4 py-2.5 rounded-xl bg-white border border-[#d2d2d7] text-[#1d1d1f] text-[15px] focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all placeholder-[#a1a1a6]"
+                                   placeholder="例如：5">
+                        </div>
+                        <div class="space-y-1">
+                            <label for="id_budget_source" class="block text-muted">預算來源</label>
+                            <input type="text" name="budget_source" id="id_budget_source"
+                                   class="w-full px-4 py-2.5 rounded-xl bg-white border border-[#d2d2d7] text-[#1d1d1f] text-[15px] focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all placeholder-[#a1a1a6]"
+                                   placeholder="例如：教育部專案預算">
+                        </div>
+                        <div class="sm:col-span-2 space-y-1">
+                            <label for="id_property_detail" class="block text-muted">資產明細 (財產資料細節)</label>
+                            <textarea name="property_detail" id="id_property_detail" rows="2"
+                                      class="w-full px-4 py-2.5 rounded-xl bg-white border border-[#d2d2d7] text-[#1d1d1f] text-[15px] focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all resize-none placeholder-[#a1a1a6]"
+                                      placeholder="請輸入財產保管與明細資訊..."></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Category -->
+                <div class="space-y-2">
+                    <label for="id_category" class="block text-[17px] font-medium text-[#1d1d1f]">報修類型 <span class="text-primary">*</span></label>
+                    <select name="category" id="id_category" required
+                            class="w-full px-5 py-3.5 rounded-xl bg-white border border-[#d2d2d7] text-[#1d1d1f] text-[17px] focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all">
+                        <option value="" disabled selected>-- 請選擇報修類型 --</option>
+                        {% for cat in categories %}
+                            <option value="{{ cat.id }}">{{ cat.name }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <!-- Issue Description -->
+                <div class="space-y-2">
+                    <label for="id_issue_description" class="block text-[17px] font-medium text-[#1d1d1f]">故障原因描述 <span class="text-primary">*</span></label>
+                    <textarea name="issue_description" id="id_issue_description" required rows="4"
+                              class="w-full px-5 py-3.5 rounded-xl bg-white border border-[#d2d2d7] text-[#1d1d1f] text-[17px] focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all resize-none placeholder-[#a1a1a6]"
+                              placeholder="請詳細描述設備遇到的具體問題..."></textarea>
+                </div>
+
+                <!-- Photo Upload Section -->
+                <div class="space-y-3">
+                    <label class="block text-[17px] font-medium text-[#1d1d1f]">
+                        故障照片附件 <span class="text-muted text-[14px] font-normal">(選填，最多 3 張，單張限制 5MB)</span>
+                    </label>
+                    <div id="photo-upload-grid" class="grid grid-cols-4 gap-4 items-center">
+                        <!-- Preview placeholders (photo_1, photo_2, photo_3) -->
+                        <div id="preview-card-1" class="relative hidden aspect-square rounded-xl border border-black/5 bg-[#f5f5f7] overflow-hidden group">
+                            <img id="img-preview-1" src="" class="w-full h-full object-cover">
+                            <button type="button" onclick="removeSelectedPhoto(1)" class="absolute top-1.5 right-1.5 w-6 h-6 rounded-full bg-black/60 text-white flex items-center justify-center hover:bg-black/80 transition-colors">
+                                <i class="fa-solid fa-xmark text-[10px]"></i>
+                            </button>
+                        </div>
+                        <div id="preview-card-2" class="relative hidden aspect-square rounded-xl border border-black/5 bg-[#f5f5f7] overflow-hidden group">
+                            <img id="img-preview-2" src="" class="w-full h-full object-cover">
+                            <button type="button" onclick="removeSelectedPhoto(2)" class="absolute top-1.5 right-1.5 w-6 h-6 rounded-full bg-black/60 text-white flex items-center justify-center hover:bg-black/80 transition-colors">
+                                <i class="fa-solid fa-xmark text-[10px]"></i>
+                            </button>
+                        </div>
+                        <div id="preview-card-3" class="relative hidden aspect-square rounded-xl border border-black/5 bg-[#f5f5f7] overflow-hidden group">
+                            <img id="img-preview-3" src="" class="w-full h-full object-cover">
+                            <button type="button" onclick="removeSelectedPhoto(3)" class="absolute top-1.5 right-1.5 w-6 h-6 rounded-full bg-black/60 text-white flex items-center justify-center hover:bg-black/80 transition-colors">
+                                <i class="fa-solid fa-xmark text-[10px]"></i>
+                            </button>
+                        </div>
+                        
+                        <!-- Upload Button Card -->
+                        <div id="upload-trigger-card" onclick="triggerPhotoSelect()" class="aspect-square rounded-xl border border-dashed border-[#d2d2d7] hover:border-primary bg-[#f5f5f7] hover:bg-white flex flex-col items-center justify-center cursor-pointer transition-all duration-200 active:scale-95 group text-center p-2">
+                            <i class="fa-solid fa-camera text-xl text-muted group-hover:text-primary mb-1"></i>
+                            <span class="text-[12px] text-muted group-hover:text-primary">上傳照片</span>
+                            
+                            <!-- Hidden inputs -->
+                            <input type="file" id="input-file-1" name="photo_1" accept="image/*" class="hidden" onchange="handlePhotoSelected(1)">
+                            <input type="file" id="input-file-2" name="photo_2" accept="image/*" class="hidden" onchange="handlePhotoSelected(2)">
+                            <input type="file" id="input-file-3" name="photo_3" accept="image/*" class="hidden" onchange="handlePhotoSelected(3)">
+                            
+                            <input type="hidden" name="delete_photo_1" id="delete-flag-1" value="false">
+                            <input type="hidden" name="delete_photo_2" id="delete-flag-2" value="false">
+                            <input type="hidden" name="delete_photo_3" id="delete-flag-3" value="false">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Buttons -->
+                <div class="flex items-center justify-end gap-4 pt-6 mt-6">
+                    <button type="submit" class="px-[22px] py-[11px] bg-primary hover:bg-primaryHover text-white font-normal rounded-full transition-transform hover:scale-95 text-[17px]">
+                        送出申請
+                    </button>
+                </div>
+            </form>
+
+            <!-- User Review Section (Hidden by default, shown for PENDING_REVIEW) -->
+            <form method="POST" action="" class="hidden mt-8 bg-[#f5f5f7] rounded-[18px] p-8 border border-black/5 transition-all duration-300" id="user-review-form">
+                {% csrf_token %}
+                <div class="mb-6">
+                    <h4 class="font-display text-[21px] font-semibold text-[#1d1d1f] tracking-[0.231px] leading-[1.19] mb-2">
+                        審核確認
+                    </h4>
+                    <p class="text-[17px] text-[#1d1d1f]/70 font-normal leading-[1.47] tracking-[-0.374px]">
+                        目前設備維護處於待審核狀態，請確認處理結果是否符合您的需求，並決定結案或退回重新處理。
+                    </p>
+                </div>
+                
+                <div class="space-y-2 mb-8">
+                    <label for="review_note" class="block text-[14px] font-semibold text-[#1d1d1f] tracking-[-0.224px]">處理意見 (退件時必填)</label>
+                    <textarea name="note" id="review_note" rows="2"
+                              class="w-full px-5 py-3.5 rounded-xl bg-white border border-[#d2d2d7] text-[#1d1d1f] text-[17px] font-normal leading-[1.47] tracking-[-0.374px] focus:border-[#0071e3] focus:ring-1 focus:ring-[#0071e3] outline-none transition-all resize-none placeholder-[#a1a1a6]"
+                              placeholder="請輸入您的回饋或退件原因..."></textarea>
+                </div>
+                
+                <div class="flex items-center gap-4 justify-end">
+                    <button type="submit" name="action" value="reject" onclick="if(!document.getElementById('review_note').value.trim()){ Swal.fire({toast: true, position: 'bottom-end', icon: 'warning', title: '退件時請務必填寫處理意見 (退件原因)', showConfirmButton: false, timer: 3000, timerProgressBar: true}); document.getElementById('review_note').focus(); return false; }" class="px-[22px] py-[11px] bg-transparent text-[#ff3b30] hover:bg-[#ff3b30]/10 font-normal tracking-[-0.374px] rounded-full transition-all duration-200 active:scale-95 text-[17px]">
+                        退件重處理
+                    </button>
+                    <button type="submit" name="action" value="close" class="px-[22px] py-[11px] bg-[#0066cc] hover:bg-[#0071e3] text-white font-normal tracking-[-0.374px] rounded-full transition-all duration-200 active:scale-95 text-[17px]">
+                        確認結案
+                    </button>
+                </div>
+            </form>
+            </div>
+
+            <!-- Right Side: Timeline Container -->
+            <div class="lg:col-span-5 lg:border-l lg:border-t-0 border-t border-black/5 lg:pl-8 lg:pt-0 pt-8 mt-8 lg:mt-0 hidden" id="modalRightColumn">
+                <div class="sticky top-28">
+                    <!-- Photo Gallery in View Mode -->
+                    <div id="modal-photo-gallery" class="mb-8 hidden">
+                        <h4 class="text-[17px] font-semibold text-[#1d1d1f] mb-4 flex items-center gap-2">
+                            <i class="fa-solid fa-images text-primary text-sm"></i> 故障照片附件
+                        </h4>
+                        <div class="grid grid-cols-3 gap-3" id="modal-photos-container">
+                            <!-- Dynamic images will be inserted here -->
+                        </div>
+                    </div>
+
+                    <h4 class="text-[17px] font-semibold text-[#1d1d1f] mb-6 flex items-center gap-2">
+                        <i class="fa-solid fa-clock-rotate-left text-primary text-sm"></i> 進度時間軸
+                    </h4>
+                    <div id="timeline-flow" class="relative pl-6 border-l border-black/10 ml-2 space-y-6">
+                        <!-- Dynamic items -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

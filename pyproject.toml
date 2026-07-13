@@ -1,0 +1,70 @@
+[project]
+name = "repair"
+version = "0.1.0"
+description = "Repair admin system"
+requires-python = ">=3.12"
+
+dependencies = [
+    "django",
+    "uv",
+    "psycopg2-binary",
+    "python-decouple>=3.8",
+    "daphne>=4.2.2",
+    "autobahn<26",
+    "channels>=4",
+    "channels-redis>=4",
+    "djangorestframework>=3.15",
+    "djangorestframework-simplejwt>=5",
+    "django-cors-headers>=4",
+    "drf-spectacular>=0.27",
+    "django-health-check>=3",
+    "django-allauth>=65",
+    "django-unfold>=0.44",
+    "django-import-export>=4",
+    "requests>=2.34.2",
+    "pillow>=12.3.0",
+    "django-sass-processor>=1.4.2",
+    "libsass>=0.23.0",
+    "openpyxl",
+    "django-compressor>=4.6.0",
+]
+
+[tool.uv]
+# (optional) uv specific settings can be added here
+
+[build-system]
+requires = ["setuptools", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = []
+
+[tool.ruff]
+# 每行最大長度
+line-length = 100
+
+# 排除不需要檢查的目錄 (例如自動產生的 migrations、虛擬環境)
+exclude = [
+    "**/migrations/*",
+    ".git",
+    ".venv",
+    "venv",
+    "__pycache__",
+    "build",
+    "dist"
+]
+
+[tool.ruff.lint]
+# 啟動的 Linter 規則類別 (E/W: Pycodestyle, F: Pyflakes, I: Isort)
+select = ["E", "W", "F", "I"]
+ignore = []
+
+[tool.ruff.format]
+# 格式化設定
+quote-style = "single"
+indent-style = "space"
+skip-magic-trailing-comma = false
+line-ending = "lf"
+
+[tool.pyright]
+extraPaths = ["backend"]

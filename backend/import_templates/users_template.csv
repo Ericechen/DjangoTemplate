@@ -1,0 +1,3 @@
+username,email,full_name,unit,job_title,phone,is_admin_staff,is_first_login
+teacher1,teacher1@school.edu.tw,陳大同,台北市測試國小,導師,0912-345678,False,True
+admin_user,admin.staff@school.edu.tw,林組長,新北市測試國中,設備組長,02-22345678#101,True,True

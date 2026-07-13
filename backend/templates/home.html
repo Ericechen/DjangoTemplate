@@ -1,0 +1,68 @@
+{% extends 'base.html' %}
+
+{% block title %}首頁 - Django 專案通用開發範本{% endblock title %}
+
+{% block content %}
+<div class="max-w-[980px] mx-auto px-6 py-20 space-y-16">
+    <!-- Hero Section -->
+    <section class="text-center space-y-6">
+        <h1 class="text-4xl md:text-5xl font-bold tracking-tight-apple text-[#1d1d1f] font-display">
+            Django Core Template
+        </h1>
+        <p class="text-lg md:text-xl text-[#86868b] max-w-[600px] mx-auto leading-relaxed">
+            一個基於 Django, TailwindCSS, Channels (WebSocket) 與 Unfold 後台風格的通用高畫質專案開發模版。
+        </p>
+        
+        <div class="pt-4 flex items-center justify-center gap-4">
+            {% if user.is_authenticated %}
+                <a href="{% url 'admin:index' %}" class="px-6 py-2.5 rounded-full bg-primary text-white font-medium hover:bg-primaryHover transition-all text-[15px] shadow-sm">
+                    進入系統管理台
+                </a>
+                <a href="{% url 'account_logout' %}" class="px-6 py-2.5 rounded-full border border-[#d2d2d7] text-[#1d1d1f] font-medium hover:bg-[#f5f5f7] transition-all text-[15px]">
+                    帳號登出
+                </a>
+            {% else %}
+                <a href="{% url 'account_login' %}" class="px-6 py-2.5 rounded-full bg-primary text-white font-medium hover:bg-primaryHover transition-all text-[15px] shadow-sm">
+                    立即登入
+                </a>
+            {% endif %}
+        </div>
+    </section>
+
+    <!-- Bento Grid Features -->
+    <section class="grid grid-cols-1 md:grid-cols-3 gap-6 pt-10">
+        <!-- Feature 1 -->
+        <div class="bg-white p-8 rounded-2xl border border-[#e3e3e5] space-y-4 hover:shadow-md transition-shadow">
+            <div class="h-10 w-10 rounded-lg bg-primary/10 flex items-center justify-center text-primary text-lg">
+                <i class="fa-solid fa-shield-halved"></i>
+            </div>
+            <h3 class="text-lg font-semibold text-[#1d1d1f]">進階安全架構</h3>
+            <p class="text-sm text-[#86868b] leading-relaxed">
+                整合 CustomUser 模型、首次登入密碼強制變更中介軟體 (Middleware) 與後台路徑隱蔽存取控制。
+            </p>
+        </div>
+
+        <!-- Feature 2 -->
+        <div class="bg-white p-8 rounded-2xl border border-[#e3e3e5] space-y-4 hover:shadow-md transition-shadow">
+            <div class="h-10 w-10 rounded-lg bg-primary/10 flex items-center justify-center text-primary text-lg">
+                <i class="fa-solid fa-bolt"></i>
+            </div>
+            <h3 class="text-lg font-semibold text-[#1d1d1f]">WebSocket 支援</h3>
+            <p class="text-sm text-[#86868b] leading-relaxed">
+                預載 ASGI/Channels 架構與 WebSocket 驗證通道，無縫連接即時通知與跨終端推送業務。
+            </p>
+        </div>
+
+        <!-- Feature 3 -->
+        <div class="bg-white p-8 rounded-2xl border border-[#e3e3e5] space-y-4 hover:shadow-md transition-shadow">
+            <div class="h-10 w-10 rounded-lg bg-primary/10 flex items-center justify-center text-primary text-lg">
+                <i class="fa-solid fa-palette"></i>
+            </div>
+            <h3 class="text-lg font-semibold text-[#1d1d1f]">Unfold 後台主題</h3>
+            <p class="text-sm text-[#86868b] leading-relaxed">
+                採用 Django Unfold 現代化後台樣式，配對 Apple 簡約視覺美學，並支援 Sass 全域樣式編譯。
+            </p>
+        </div>
+    </section>
+</div>
+{% endblock content %}
